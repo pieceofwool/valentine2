@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fiori & Petali 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      background: #fafafa;
+    }
+
+    header {
+      background: #e91e63;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .product {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .sold-out {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #e91e63;
+    }
+
+    .cart-fixed {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #e91e63;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 1050;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 class="mb-0">Fiori & Petali 🌸</h1>
+    <p class="mb-0">Il tuo negozio online di fiori freschi</p>
+  </header>
+
+  <main class="container my-5">
+    <h2 class="mb-4">I nostri bouquet</h2>
+
+    <div class="row g-4">
+      <!-- Rose -->
+      <div class="col-md-4">
+        <div class="card product h-100">
+          <img src="https://www.fioristadonatella.it/wp-content/uploads/2020/01/DSC06292.jpg" class="card-img-top" alt="Rose Rosse">
+          <div class="card-body">
+            <h5 class="card-title">Rose Rosse</h5>
+            <p class="card-text">
+              Bouquet elegante di rose rosse, perfetto per occasioni speciali.
+            </p>
+            <div class="price mb-3">🎁 Gratis</div>
+            <button class="btn btn-danger w-100" onclick="addToCart()">
+              Aggiungi al carrello
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tulipani -->
+      <div class="col-md-4">
+        <div class="card product h-100 sold-out">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfZU4cO5J2p4Sohh-oZi4_6q-CDuMGzB10OQ&s" class="card-img-top" alt="Tulipani">
+          <div class="card-body">
+            <h5 class="card-title">Tulipani Colorati</h5>
+            <p class="card-text">Un mix di tulipani freschi e vivaci.</p>
+            <div class="price">€24,90</div>
+            <span class="badge bg-danger mt-2">SOLD OUT</span>
+            <button class="btn btn-secondary w-100 mt-3" disabled>
+              Esaurito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Margherite -->
+      <div class="col-md-4">
+        <div class="card product h-100 sold-out">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcMbLShqF5m6q-nUn_U0fBbrnUQodMytcXmQ&s" class="card-img-top" alt="Margherite">
+          <div class="card-body">
+            <h5 class="card-title">Margherite</h5>
+            <p class="card-text">Semplici, fresche e luminose.</p>
+            <div class="price">€19,90</div>
+            <span class="badge bg-danger mt-2">SOLD OUT</span>
+            <button class="btn btn-secondary w-100 mt-3" disabled>
+              Esaurito
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carrello -->
+    <div class="text-center mt-5">
+      <h4>Carrello</h4>
+      🛒 Articoli: <span id="cartCount">0</span><br>
+      <button class="btn btn-success mt-3" onclick="confirmOrder()">
+        Conferma ordine
+      </button>
+    </div>
+  </main>
+
+  <div class="cart-fixed">
+    🛒 <span id="cartCountFixed">0</span>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title">Ordine confermato 🌸</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <h4>Il tuo ordine è in arrivo!</h4>
+          <p>Grazie per aver scelto Fiori & Petali 💐</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+            Ok
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let cartCount = 0;
+
+    function addToCart() {
+      cartCount++;
+      document.getElementById("cartCount").textContent = cartCount;
+      document.getElementById("cartCountFixed").textContent = cartCount;
+    }
+
+    function confirmOrder() {
+      if (cartCount === 0) return;
+
+      const modal = new bootstrap.Modal(
+        document.getElementById("orderModal")
+      );
+      modal.show();
+
+      cartCount = 0;
+      document.getElementById("cartCount").textContent = cartCount;
+      document.getElementById("cartCountFixed").textContent = cartCount;
+    }
+  </script>
+</body>
+</html>
